@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chatbot Teknologjie</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#74b9ff,#a29bfe,#81ecec);
+}
+
+/* Dekorime */
+.decor{
+    position:fixed;
+    font-size:50px;
+    opacity:0.6;
+}
+.d1{top:30px;left:30px;}
+.d2{top:100px;right:40px;}
+.d3{bottom:120px;left:50px;}
+.d4{bottom:40px;left:150px;}
+
+/* Titulli */
+h1{
+    text-align:center;
+    margin-top:40px;
+    color-blue;
+    font-size:40px;
+    text-shadow:2px 2px 5px rgba(0,0,0,0.3);
+}
+
+p{
+    text-align:center;
+    color:blue;
+    font-size:18px;
+}
+
+/* Butoni chat */
+.chat-button{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:65px;
+    height:65px;
+    border:none;
+    border-radius:50%;
+    background:linear-gradient(135deg,#4CAF50,#00cec9);
+    color:blue;
+    font-size:30px;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Chatbox */
+.chatbox{
+    display:none;
+    position:fixed;
+    bottom:90px;
+    right:20px;
+    width:350px;
+    height:480px;
+    background:white;
+    border-radius:20px;
+    border:3px solid #4CAF50;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    overflow:hidden;
+}
+
+/* Header */
+.header{
+    background:linear-gradient(90deg,#4CAF50,#00b894);
+    color:blue;
+    padding:15px;
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* Mesazhet */
+.messages{
+    height:350px;
+    overflow-y:auto;
+    padding:10px;
+    background:#f8f9fa;
+}
+
+/* Input */
+.input-area{
+    display:flex;
+    border-top:1px solid #ddd;
+}
+
+.input-area input{
+    flex:1;
+    padding:10px;
+    border:none;
+    outline:none;
+    background:#ecf0f1;
+}
+
+.send{
+    width:70px;
+    border:none;
+    background:#4CAF50;
+    color:blue;
+    cursor:pointer;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Dekorime -->
+<div class="decor d1">🖥️</div>
+<div class="decor d2">⚙️</div>
+<div class="decor d3">💡</div>
+<div class="decor d4">🌐</div>
+
+<h1>Teknologjia & AI</h1>
+
+<p>
+Mirë se vini në chatbot-in edukativ! 🤖<br>
+Më bëni pyetje rreth teknologjisë, internetit dhe inteligjencës artificiale.
+</p>
+
+<!-- Chatbox -->
+<div class="chatbox" id="chatbox">
+
+<div class="header">Chatbot AI 🤖</div>
+
+<div class="messages" id="messages">
+<p><b>Chatbot:</b> Përshëndetje! Më pyet diçka 😊</p>
+</div>
+
+<div class="input-area">
+<input type="text" id="userInput" placeholder="Shkruaj pyetjen...">
+<button class="send" onclick="sendMessage()">Dërgo</button>
+</div>
+
+</div>
+
+<!-- Butoni -->
+<button class="chat-button" onclick="toggleChat()">💬</button>
+
+<script>
+
+function toggleChat(){
+    let box=document.getElementById("chatbox");
+    box.style.display = (box.style.display=="block") ? "none" : "block";
+}
+
+function sendMessage(){
+
+    let input=document.getElementById("userInput");
+    let text=input.value.toLowerCase().trim();
+
+    if(text=="") return;
+
+    let messages=document.getElementById("messages");
+
+    messages.innerHTML += "<p><b>Ju:</b> " + input.value + "</p>";
+
+    let answer="Nuk e kuptova pyetjen. Provo pyetje për teknologjinë 🤖";
+
+    if(text.includes("pershendetje") || text.includes("hello") || text.includes("tung")){
+        answer="Përshëndetje! Jam chatbot edukativ për teknologjinë 🤖";
+    }
+    else if(text.includes("cfare eshte teknologjia")){
+        answer="Teknologjia është përdorimi i njohurive shkencore për të zgjidhur probleme dhe për ta bërë jetën më të lehtë.";
+    }
+    else if(text.includes("inteligjenca artificiale") || text.includes("ai")){
+        answer="Inteligjenca artificiale (AI) është aftësia e kompjuterëve për të menduar dhe mësuar si njerëzit.";
+    }
+    else if(text.includes("kompjuteri")){
+        answer="Kompjuteri është pajisje që përpunon dhe ruan të dhëna.";
+    }
+    else if(text.includes("interneti")){
+        answer="Interneti është rrjet global që lidh pajisjet në të gjithë botën.";
+    }
+    else if(text.includes("chatbot")){
+        answer="Chatbot është një program që komunikon me njerëzit përmes mesazheve.";
+    }
+    else if(text.includes("programimi")){
+        answer="Programimi është krijimi i udhëzimeve që kompjuteri ndjek.";
+    }
+    else if(text.includes("siguria")){
+        answer="Siguria në internet mbron të dhënat personale nga rreziqet online.";
+    }
+    else if(text.includes("faleminderit")){
+        answer="Faleminderit edhe ty! 😊";
+    }
+
+    messages.innerHTML += "<p><b>Chatbot:</b> " + answer + "</p>";
+
+    messages.scrollTop = messages.scrollHeight;
+    input.value="";
+}
+
+</script>
+
+</body>
+</html>
